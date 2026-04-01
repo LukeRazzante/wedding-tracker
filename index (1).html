@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jack's Wedding Prep</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f7f6f2;--surface:#fff;--surface2:#f0efe8;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.14);
+      --text:#1c1c18;--text2:#6a6a60;--text3:#a0a090;
+      --green:#2d5a3d;--green-l:#e8f0ea;--blue:#1a3a5c;--blue-l:#e4edf6;
+      --amber:#7a4f00;--amber-l:#fdf2e0;--red:#8b1a1a;--red-l:#faeaea;
+      --gold:#b8860b;--gold-l:#fef9e7;--scripture:#3d2b1f;
+      --r:10px;--rl:14px;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+    .hero{background:linear-gradient(135deg,#1c3a2a 0%,#2d5a3d 60%,#1a3a5c 100%);color:#fff;padding:2rem 1.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+    .hero-name{font-family:'DM Serif Display',serif;font-size:28px;letter-spacing:-.5px;margin-bottom:4px;position:relative}
+    .hero-sub{font-size:13px;opacity:.75;margin-bottom:1.25rem;position:relative}
+    .cd-ring{display:inline-flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:1rem 2.5rem;margin-bottom:.75rem;position:relative}
+    .cd-days{font-family:'DM Serif Display',serif;font-size:52px;line-height:1;letter-spacing:-2px}
+    .cd-label{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+    .hero-date{font-size:12px;opacity:.55;margin-bottom:1rem;position:relative}
+    .hero-scr{font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;opacity:.85;max-width:320px;margin:0 auto;line-height:1.65;position:relative}
+    .hero-scr-ref{font-family:'DM Sans',sans-serif;font-size:11px;opacity:.6;margin-top:4px;position:relative}
+    .nav{background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:100}
+    .nav::-webkit-scrollbar{display:none}
+    .nav-inner{display:flex;padding:0 1rem;min-width:max-content}
+    .nav-tab{padding:11px 14px;font-size:13px;color:var(--text2);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+    .nav-tab:hover{color:var(--text)}
+    .nav-tab.active{color:var(--green);font-weight:600;border-bottom-color:var(--green)}
+    .sync-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);padding:.4rem 1.25rem;background:var(--surface);border-bottom:1px solid var(--border)}
+    .sync-dot{width:6px;height:6px;border-radius:50%;background:#aaa;flex-shrink:0}
+    .sync-dot.ok{background:#4a9b6f}.sync-dot.err{background:#c0392b}.sync-dot.loading{background:#e0a500;animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .main{max-width:760px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+    .section{display:none}.section.active{display:block}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.125rem 1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--text3);margin-bottom:.875rem}
+    .scr-card{background:var(--gold-l);border:1px solid rgba(184,134,11,.2);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:1rem}
+    .scr-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:15px;color:var(--scripture);line-height:1.7}
+    .scr-ref{font-size:11px;color:var(--gold);font-weight:600;margin-top:6px;letter-spacing:.3px}
+    .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.125rem}
+    .metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.875rem 1rem;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .ml{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+    .mv{font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.5px}
+    .ms{font-size:11px;color:var(--text3);margin-top:1px}
+    .pbadge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.3px;padding:3px 10px;border-radius:20px;margin-bottom:.625rem}
+    .p1{background:var(--blue-l);color:var(--blue)}.p2{background:var(--green-l);color:var(--green)}.p3{background:var(--amber-l);color:var(--amber)}
+    .day-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);margin-bottom:.75rem;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .day-card.thl{border-color:var(--green)}
+    .dh{padding:.875rem 1.125rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;user-select:none}
+    .dh:hover{background:var(--surface2)}
+    .tpill{font-size:10px;font-weight:700;background:var(--green);color:#fff;padding:2px 7px;border-radius:10px;margin-right:6px}
+    .db{display:none;padding:1rem 1.125rem;border-top:1px solid var(--border)}
+    .db.open{display:block}
+    .exi{padding:.75rem 0;border-bottom:1px solid var(--border)}
+    .exi:last-of-type{border-bottom:none}
+    .exn{font-weight:500;font-size:14px}
+    .exd{font-size:12px;color:var(--text2);margin-top:2px;font-family:'DM Mono',monospace}
+    .exin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+    .fg{display:flex;flex-direction:column;gap:3px}
+    .fl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px}
+    input[type=number],input[type=text],input[type=date],select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;width:100%}
+    input[type=number],input[type=text],input[type=date],select{height:34px;padding:0 10px}
+    textarea{padding:8px 10px;resize:vertical;min-height:60px;line-height:1.5}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:var(--surface)}
+    .fr{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+    .fr .fg{flex:1;min-width:110px}
+    .btn{height:34px;padding:0 14px;border:1px solid var(--border2);border-radius:var(--r);background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s}
+    .btn:hover{background:var(--surface2)}
+    .btn-p{background:var(--green);color:#fff;border-color:var(--green)}
+    .btn-p:hover{background:#245033}
+    .btn-sm{height:28px;padding:0 10px;font-size:12px}
+    .btn-g{border-color:transparent;background:transparent;color:var(--text2)}
+    .btn-g:hover{background:var(--surface2)}
+    .ph-sel{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+    .ph-btn{height:28px;padding:0 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s}
+    .ph-btn.ap1{background:var(--blue-l);color:var(--blue);border-color:var(--blue)}
+    .ph-btn.ap2{background:var(--green-l);color:var(--green);border-color:var(--green)}
+    .ph-btn.ap3{background:var(--amber-l);color:var(--amber);border-color:var(--amber)}
+    .past-s{margin-top:.875rem;border-top:1px solid var(--border);padding-top:.75rem}
+    .past-l{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
+    .pe{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .pe:last-child{border-bottom:none}
+    .pst{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);margin-top:1px}
+    .del-btn{font-size:11px;color:var(--text3);cursor:pointer;padding:2px 5px;border-radius:4px;flex-shrink:0;margin-left:8px}
+    .del-btn:hover{background:var(--red-l);color:var(--red)}
+    .wk-nav{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+    .wk-btn{height:28px;padding:0 12px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer}
+    .wk-btn.active{background:var(--green-l);color:var(--green);border-color:var(--green);font-weight:600}
+    .day-tabs{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap}
+    .day-btn{height:26px;padding:0 10px;border-radius:20px;font-size:11px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
+    .day-btn.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+    .meal-type{font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px;margin:.875rem 0 .3rem;padding-top:.875rem;border-top:1px solid var(--border)}
+    .meal-type:first-child{border-top:none;padding-top:0;margin-top:0}
+    .meal-cal{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;font-weight:400}
+    .meal-content{font-size:13px;color:var(--text);line-height:1.65;white-space:pre-line}
+    .gc-cat{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px;margin:.875rem 0 .4rem}
+    .gc-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer}
+    .gc-item:last-child{border-bottom:none}
+    .gc-item.ckd{color:var(--text3);text-decoration:line-through}
+    .gc-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+    .gc-item.ckd .gc-box{background:var(--green);border-color:var(--green)}
+    .gc-check-mark{display:none;width:5px;height:9px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translate(-1px,-1px)}
+    .gc-item.ckd .gc-check-mark{display:block}
+    .gc-qty{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-left:auto;flex-shrink:0}
+    .gc-prog{height:4px;background:var(--surface2);border-radius:2px;margin-bottom:.75rem;overflow:hidden}
+    .gc-prog-bar{height:100%;background:var(--green);border-radius:2px;transition:width .3s}
+    .hg{margin-bottom:1.25rem}
+    .hd{font-size:12px;font-weight:600;color:var(--text2);font-family:'DM Mono',monospace;margin-bottom:.35rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .nr:last-child{border-bottom:none}
+    .nk{color:var(--text2);font-size:12px}
+    .nv{font-weight:500}
+    .empty{text-align:center;padding:1.5rem 1rem;color:var(--text3);font-size:13px}
+    .sd{font-size:12px;color:var(--text3);margin-top:5px;line-height:1.5}
+    @media(max-width:480px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}.exin{grid-template-columns:1fr 1fr}.cd-days{font-size:40px}}
+  </style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-name">Jack's Wedding Prep 💍</div>
+  <div class="hero-sub">260 → 225 lbs · 7-Month Transformation for Emily</div>
+  <div class="cd-ring">
+    <div class="cd-days" id="cd-days">—</div>
+    <div class="cd-label">days until you marry Emily</div>
+  </div>
+  <div class="hero-date">November 21, 2026</div>
+  <div class="hero-scr" id="hscr"></div>
+  <div class="hero-scr-ref" id="hscr-ref"></div>
+</div>
+
+<nav class="nav"><div class="nav-inner">
+  <button class="nav-tab active" onclick="switchTab('today',this)">Today</button>
+  <button class="nav-tab" onclick="switchTab('plan',this)">Workouts</button>
+  <button class="nav-tab" onclick="switchTab('meals',this)">Meals</button>
+  <button class="nav-tab" onclick="switchTab('grocery',this)">Grocery</button>
+  <button class="nav-tab" onclick="switchTab('history',this)">History</button>
+  <button class="nav-tab" onclick="switchTab('nutrition',this)">Nutrition</button>
+  <button class="nav-tab" onclick="switchTab('settings',this)">Settings</button>
+</div></nav>
+
+<div class="sync-bar"><div class="sync-dot loading" id="sync-dot"></div><span id="sync-status">Connecting...</span></div>
+
+<main class="main">
+  <!-- TODAY -->
+  <div id="today" class="section active">
+    <div class="mg">
+      <div class="metric"><div class="ml">Phase</div><div class="mv" id="t-ph">—</div><div class="ms">of 3</div></div>
+      <div class="metric"><div class="ml">Sessions</div><div class="mv" id="t-tot">0</div><div class="ms">total logged</div></div>
+      <div class="metric"><div class="ml">This week</div><div class="mv" id="t-wk">0</div><div class="ms">sessions</div></div>
+    </div>
+    <div id="today-scr" class="scr-card"></div>
+    <div id="today-wo"></div>
+  </div>
+
+  <!-- WORKOUTS -->
+  <div id="plan" class="section">
+    <div class="ph-sel">
+      <span style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px">Phase:</span>
+      <button class="ph-btn" id="pb1" onclick="viewPhase(1)">1 — Foundation</button>
+      <button class="ph-btn" id="pb2" onclick="viewPhase(2)">2 — Progression</button>
+      <button class="ph-btn" id="pb3" onclick="viewPhase(3)">3 — Optimization</button>
+    </div>
+    <div id="plan-content"></div>
+  </div>
+
+  <!-- MEALS -->
+  <div id="meals" class="section">
+    <div class="scr-card"><div class="scr-text">"Whether you eat or drink, or whatever you do, do all to the glory of God."</div><div class="scr-ref">1 Corinthians 10:31</div></div>
+    <div class="wk-nav">
+      <button class="wk-btn active" id="mw1" onclick="viewMealWeek(1)">Week 1</button>
+      <button class="wk-btn" id="mw2" onclick="viewMealWeek(2)">Week 2</button>
+      <button class="wk-btn" id="mw3" onclick="viewMealWeek(3)">Week 3</button>
+      <button class="wk-btn" id="mw4" onclick="viewMealWeek(4)">Week 4</button>
+    </div>
+    <div class="day-tabs" id="meal-day-tabs"></div>
+    <div id="meal-content"></div>
+  </div>
+
+  <!-- GROCERY -->
+  <div id="grocery" class="section">
+    <div class="scr-card"><div class="scr-text">"Beloved, I pray that you may prosper in all things and be in health, just as your soul prospers."</div><div class="scr-ref">3 John 1:2</div></div>
+    <div class="wk-nav">
+      <button class="wk-btn active" id="gw1" onclick="viewGroceryWeek(1)">Week 1</button>
+      <button class="wk-btn" id="gw2" onclick="viewGroceryWeek(2)">Week 2</button>
+      <button class="wk-btn" id="gw3" onclick="viewGroceryWeek(3)">Week 3</button>
+      <button class="wk-btn" id="gw4" onclick="viewGroceryWeek(4)">Week 4</button>
+    </div>
+    <div class="gc-prog"><div class="gc-prog-bar" id="gc-bar" style="width:0%"></div></div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:.75rem" id="gc-count"></div>
+    <div id="gc-content"></div>
+    <div style="margin-top:1rem;text-align:center"><button class="btn btn-g btn-sm" onclick="clearGrocery()">Clear all checks</button></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history" class="section">
+    <div class="card"><div class="card-title">Workout history</div><div id="history-list"><div class="empty">No sessions logged yet</div></div></div>
+  </div>
+
+  <!-- NUTRITION -->
+  <div id="nutrition" class="section">
+    <div class="scr-card"><div class="scr-text">"Do you not know that your bodies are temples of the Holy Spirit? Therefore honor God with your bodies."</div><div class="scr-ref">1 Corinthians 6:19–20</div></div>
+    <div class="card"><div class="card-title">Daily targets</div>
+      <div class="nr"><span class="nk">Calories</span><span class="nv">2,200–2,400 kcal/day</span></div>
+      <div class="nr"><span class="nk">Protein</span><span class="nv">180–200g</span></div>
+      <div class="nr"><span class="nk">Carbs</span><span class="nv">220–250g</span></div>
+      <div class="nr"><span class="nk">Fats</span><span class="nv">60–75g</span></div>
+      <div class="nr"><span class="nk">Sodium (DASH)</span><span class="nv">&lt; 2,300mg</span></div>
+      <div class="nr"><span class="nk">Water</span><span class="nv">100–120 oz/day</span></div>
+    </div>
+    <div class="card"><div class="card-title">Anti-inflammatory priorities</div>
+      <div class="nr"><span class="nk">Prioritize</span><span class="nv" style="text-align:right;max-width:62%">Fatty fish, leafy greens, berries, nuts, olive oil, turmeric, ginger</span></div>
+      <div class="nr"><span class="nk">Minimize</span><span class="nv" style="text-align:right;max-width:62%">Processed foods, excess sugar, refined carbs, trans fats, alcohol</span></div>
+      <div class="nr"><span class="nk">Season with</span><span class="nv">Herbs, lemon, vinegar, garlic</span></div>
+    </div>
+    <div class="card"><div class="card-title">Supplement stack</div>
+      <div class="nr"><span class="nk">Omega-3 fish oil</span><span class="nv">2–3g/day</span></div>
+      <div class="nr"><span class="nk">Magnesium</span><span class="nv">BP + sleep + recovery</span></div>
+      <div class="nr"><span class="nk">Curcumin</span><span class="nv">Inflammation support</span></div>
+      <div class="nr"><span class="nk">Vitamin D3</span><span class="nv">Check supply</span></div>
+    </div>
+    <div class="card"><div class="card-title">Intermittent fasting</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7">16:8 protocol — 3–5 days/week. Eating window: 12pm–8pm. Break fast 1–2 hrs before training. Avoid IF the day after heavy sessions.</div>
+    </div>
+    <div class="card"><div class="card-title">Realistic expectations</div>
+      <div class="nr"><span class="nk">Weeks 1–2</span><span class="nv">3–5 lbs (water weight)</span></div>
+      <div class="nr"><span class="nk">Months 1–4</span><span class="nv">1–1.5 lbs/week</span></div>
+      <div class="nr"><span class="nk">Months 5–7</span><span class="nv">0.75–1 lb/week</span></div>
+      <div class="nr"><span class="nk">Total goal</span><span class="nv">30–35 lbs → 225 lbs</span></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="section">
+    <div class="card"><div class="card-title">Program start date</div>
+      <div class="fr"><div class="fg"><label class="fl">Start date</label><input type="date" id="start-date-input"></div><button class="btn" onclick="saveStartDate()">Save</button></div>
+      <div class="sd">Determines current phase automatically.</div>
+    </div>
+    <div class="card"><div class="card-title">Manual phase override</div>
+      <div class="fr"><div class="fg"><label class="fl">Phase</label><select id="phase-override"><option value="">Auto (based on start date)</option><option value="1">Phase 1 — Foundation (Months 1–2)</option><option value="2">Phase 2 — Progression (Months 3–4)</option><option value="3">Phase 3 — Optimization (Months 5–7)</option></select></div><button class="btn" onclick="savePhaseOverride()">Save</button></div>
+      <div class="sd">Override takes priority over auto calculation.</div>
+    </div>
+    <div class="card" style="border-left:3px solid #c0392b"><div class="card-title" style="color:var(--red)">Hypertension reminders</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">• Monitor BP weekly<br>• Sodium &lt; 2,300mg/day<br>• Potassium: bananas, sweet potatoes, spinach<br>• Get BP baseline before starting rowing intervals<br>• Keep physician updated throughout the program</div>
+    </div>
+    <div style="text-align:center;margin-top:1rem"><button class="btn btn-g btn-sm" onclick="if(confirm('Reset ALL workout logs?'))resetAll()">Reset all workout data</button></div>
+  </div>
+</main>
+
+<script>
+const SB='https://ktecnqdjkyvtteauywuk.supabase.co';
+const SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt0ZWNucWRqa3l2dHRlYXV5d3VrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5OTE0NzUsImV4cCI6MjA5MDU2NzQ3NX0.OpHmATUTuVlg2ln2MHa3JNpDIQ6fbXjhreoXNqV4ZhY';
+const SH={'apikey':SK,'Authorization':'Bearer '+SK,'Content-Type':'application/json'};
+const WEDDING=new Date('2026-11-21');
+
+const VERSES=[
+  {t:"I can do all things through Christ who strengthens me.",r:"Philippians 4:13"},
+  {t:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.",r:"Isaiah 40:31"},
+  {t:"Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.",r:"Joshua 1:9"},
+  {t:"The Lord is my strength and my shield; my heart trusts in him, and he helps me.",r:"Psalm 28:7"},
+  {t:"Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up.",r:"Galatians 6:9"},
+  {t:"For God gave us a spirit not of fear but of power and love and self-control.",r:"2 Timothy 1:7"},
+  {t:"The steadfast love of the Lord never ceases; his mercies never come to an end. They are new every morning.",r:"Lamentations 3:22–23"},
+  {t:"Commit your work to the Lord, and your plans will be established.",r:"Proverbs 16:3"},
+  {t:"And we know that in all things God works for the good of those who love him.",r:"Romans 8:28"},
+  {t:"Create in me a clean heart, O God, and renew a right spirit within me.",r:"Psalm 51:10"},
+  {t:"Two are better than one, because they have a good return for their labor.",r:"Ecclesiastes 4:9"},
+  {t:"Be strong and courageous. Do not fear, for it is the Lord your God who goes with you.",r:"Deuteronomy 31:6"},
+  {t:"She is worth far more than rubies. Her husband has full confidence in her.",r:"Proverbs 31:10–11"},
+  {t:"Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.",r:"Colossians 3:23"},
+  {t:"Above all else, guard your heart, for everything you do flows from it.",r:"Proverbs 4:23"}
+];
+const dv=VERSES[new Date().getDate()%VERSES.length];
+const hv=VERSES[(new Date().getDate()+5)%VERSES.length];
+
+const PLAN={
+  1:{label:'Phase 1 — Foundation',months:'Months 1–2',schedule:'4–5 days/week',days:[
+    {name:'Monday — Upper Body + Cardio',exercises:[{n:'Push-ups (modified if needed)',d:'3 sets × 8–12 reps'},{n:'Dumbbell rows',d:'3 sets × 10–12 reps'},{n:'Overhead press',d:'3 sets × 10–12 reps'},{n:'Bicep curls',d:'3 sets × 12 reps'},{n:'Tricep dips',d:'3 sets × 10 reps'},{n:'Swimming — cardio',d:'15 min easy pace, focus on form'}]},
+    {name:'Tuesday — Cardio Focus',exercises:[{n:'Seated rowing',d:'20 min moderate, 60–70% max HR'},{n:'Treadmill walking',d:'10 min, incline 2–3%, 3.0–3.5 mph'}]},
+    {name:'Wednesday — Active Recovery',exercises:[{n:'Swimming (leisure) or yoga/stretching',d:'30 min'}]},
+    {name:'Thursday — Lower Body + Cardio',exercises:[{n:'Goblet squats',d:'3 sets × 10–12 reps'},{n:'Romanian deadlifts',d:'3 sets × 10–12 reps'},{n:'Walking lunges',d:'3 sets × 10 reps each leg'},{n:'Glute bridges',d:'3 sets × 15 reps'},{n:'Calf raises',d:'3 sets × 15 reps'},{n:'Seated rowing — cardio',d:'15 min'}]},
+    {name:'Friday — Cardio + Core',exercises:[{n:'Swimming intervals',d:'25 min (2 min moderate, 1 min easy × 8 rounds)'},{n:'Plank',d:'3 rounds × 30–45 sec'},{n:'Dead bugs',d:'3 rounds × 12 reps'},{n:'Side plank',d:'3 rounds × 20 sec each side'},{n:'Bird dogs',d:'3 rounds × 10 each side'}]},
+    {name:'Weekend — Optional Active Day',exercises:[{n:'Treadmill walking or swimming',d:'30–40 min low intensity'}]}
+  ]},
+  2:{label:'Phase 2 — Progression',months:'Months 3–4',schedule:'5 days/week',days:[
+    {name:'Monday — Upper Body Strength',exercises:[{n:'Bench press or push-ups',d:'4 sets × 8–10 reps (+5–10% weight)'},{n:'Bent-over rows',d:'4 sets × 8–10 reps'},{n:'Shoulder press',d:'4 sets × 10 reps'},{n:'Face pulls',d:'4 sets × 12 reps'},{n:'Hammer curls',d:'4 sets × 10 reps'},{n:'Overhead tricep extension',d:'4 sets × 10 reps'},{n:'Swimming — finisher',d:'20 min steady state'}]},
+    {name:'Tuesday — Cardio HIIT',exercises:[{n:'Seated rowing — HIIT',d:'30 min (5 warm-up + 1 hard/2 easy × 7 + 3 cool-down)'},{n:'Treadmill walking',d:'10 min, incline 4–5%'}]},
+    {name:'Wednesday — Lower Body Strength',exercises:[{n:'Barbell or dumbbell squats',d:'4 sets × 8–10 reps'},{n:'Romanian deadlifts',d:'4 sets × 8–10 reps'},{n:'Bulgarian split squats',d:'4 sets × 8 each leg'},{n:'Leg press',d:'4 sets × 12 reps'},{n:'Hamstring curls',d:'4 sets × 12 reps'},{n:'Swimming — finisher',d:'15 min'}]},
+    {name:'Thursday — Active Recovery + Core',exercises:[{n:'Swimming',d:'30 min easy pace'},{n:'Plank',d:'3–4 rounds × 45–60 sec'},{n:'Russian twists',d:'3–4 rounds × 20 reps'},{n:'Leg raises',d:'3–4 rounds × 10 reps'},{n:'Mountain climbers',d:'3–4 rounds × 20 reps'}]},
+    {name:'Friday — Full Body Circuit + Cardio',exercises:[{n:'Dumbbell thrusters',d:'4 rounds × 10 reps'},{n:'Renegade rows',d:'4 rounds × 8 each arm'},{n:'Jump squats or regular squats',d:'4 rounds × 12 reps'},{n:'Push-ups',d:'4 rounds × 10 reps'},{n:'Kettlebell swings',d:'4 rounds × 15 reps'},{n:'Seated rowing (moderate)',d:'20 min'}]},
+    {name:'Weekend — One Cardio Session',exercises:[{n:'Swimming or rowing',d:'40–45 min'}]}
+  ]},
+  3:{label:'Phase 3 — Optimization',months:'Months 5–7',schedule:'5–6 days/week',days:[
+    {name:'Monday — Upper Body Heavy',exercises:[{n:'Bench press variations',d:'4–5 sets × 6–8 reps (heavy)'},{n:'Weighted pull-ups or lat pulldowns',d:'4–5 sets × 6–8 reps'},{n:'Military press',d:'4–5 sets × 6–8 reps'},{n:'Cable rows',d:'4–5 sets × 6–8 reps'},{n:'Arm accessory work',d:'3 sets × 12 reps'},{n:'Swimming',d:'25 min steady state'}]},
+    {name:'Tuesday — HIIT Cardio',exercises:[{n:'Seated rowing — HIIT',d:'35 min (5 warm-up + 45s sprint/90s recovery × 10 + 5 cool-down)'},{n:'Incline treadmill walking',d:'15 min, 6–8% incline'}]},
+    {name:'Wednesday — Lower Body Heavy',exercises:[{n:'Back squats or front squats',d:'4–5 sets × 6–8 reps'},{n:'Deadlifts',d:'4–5 sets × 6–8 reps'},{n:'Leg press',d:'4–5 sets × 6–8 reps'},{n:'Walking lunges with weight',d:'4–5 sets × 6–8 reps'},{n:'Hamstring-focused work',d:'4–5 sets × 6–8 reps'},{n:'Swimming',d:'20 min'}]},
+    {name:'Thursday — Cardio Endurance',exercises:[{n:'Swimming (varied pace)',d:'45 min, focus on distance'},{n:'Core work',d:'15 min'}]},
+    {name:'Friday — Full Body Power / Metabolic',exercises:[{n:'Dumbbell clean and press',d:'4 rounds × 8 reps'},{n:'Goblet squats',d:'4 rounds × 10 reps'},{n:'Push-ups',d:'4 rounds × 12 reps'},{n:'Kettlebell swings',d:'4 rounds × 20 reps'},{n:'Rows',d:'4 rounds × 10 reps'},{n:'Box step-ups',d:'4 rounds × 10 each leg'},{n:'Rowing (moderate–high)',d:'20 min'}]},
+    {name:'Saturday — Long Cardio',exercises:[{n:'Swimming or rowing',d:'50–60 min, conversational pace'}]},
+    {name:'Sunday — Optional Active Recovery',exercises:[{n:'Light activity, stretching, or rest',d:''}]}
+  ]}
+};
+
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const ML={B:['Breakfast','500–550 cal'],MS:['Mid-Morning Snack','200–250 cal'],L:['Lunch','600–650 cal'],AS:['Afternoon Snack','200–250 cal'],D:['Dinner','600–650 cal'],E:['Evening Snack','150–200 cal']};
+
+const MEALS={
+  1:{
+    Monday:{B:'3 eggs + 2 egg whites scrambled\n1 cup oatmeal w/ berries\nBlack coffee or green tea',MS:'Apple + 2 tbsp almond butter',L:'6 oz tuna over greens\n1 cup quinoa\nSteamed green beans',AS:'Celery + 2 tbsp almond butter',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'Casein protein shake'},
+    Tuesday:{B:'1.5 cups Greek yogurt + granola & banana\n2 turkey sausage links\nGreen tea',MS:'Apple + 2 tbsp almond butter',L:'6 oz tuna over greens\n1 cup quinoa\nSteamed green beans',AS:'Hard-boiled egg + baby carrots',D:'7 oz grilled chicken thigh\n1 cup roasted sweet potato\nSide salad, Brussels sprouts',E:'Skip — not needed tonight'},
+    Wednesday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Apple + 2 tbsp almond butter',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'Hummus (1/3 cup) + carrots & peppers',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'Casein protein shake'},
+    Thursday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'3/4 cup Greek yogurt + walnuts',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'Hard-boiled egg + baby carrots',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'Skip — not needed tonight'},
+    Friday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Whey protein shake + 1/2 banana',L:'6 oz grilled tilapia\n1.5 cups quinoa\nArugula salad + lemon, roasted zucchini',AS:'Hard-boiled egg + baby carrots',D:'6 oz lean ground turkey bowl\nBrown rice + black beans\nSalsa, avocado, greens',E:'1 cup cottage cheese + berries'},
+    Saturday:{B:'1.5 cups Greek yogurt + granola & banana\n2 turkey sausage links\nGreen tea',MS:'1 oz mixed nuts + 1 string cheese',L:'Turkey & avocado wrap (whole wheat)\nBlack bean soup, mixed vegetables',AS:'Celery + 2 tbsp almond butter',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'Casein protein shake'},
+    Sunday:{B:'3-egg veggie omelette (spinach, peppers)\n1 cup oatmeal w/ blueberries\nBlack coffee',MS:'Apple + 2 tbsp almond butter',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'2 rice cakes + 2 tbsp natural PB',D:'7 oz grilled chicken thigh\n1 cup roasted sweet potato\nSide salad, Brussels sprouts',E:'3/4 cup Greek yogurt + blueberries'}
+  },
+  2:{
+    Monday:{B:'3-egg veggie omelette (spinach, peppers)\n1 cup oatmeal w/ blueberries\nBlack coffee',MS:'3/4 cup Greek yogurt + walnuts',L:'Turkey & avocado wrap (whole wheat)\nBlack bean soup, mixed vegetables',AS:'Hummus (1/3 cup) + carrots & peppers',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'1 oz walnuts + small apple'},
+    Tuesday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'Apple + 2 tbsp almond butter',L:'6 oz grilled tilapia\n1.5 cups quinoa\nArugula salad + lemon, roasted zucchini',AS:'Hummus (1/3 cup) + carrots & peppers',D:'6 oz sirloin (1x/week)\n1 cup sweet potato\nSteamed green beans, side salad',E:'3/4 cup Greek yogurt + blueberries'},
+    Wednesday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'Pear + 2 tbsp natural peanut butter',L:'Chicken veggie stir-fry over brown rice\nSide cucumber salad',AS:'1 oz mixed nuts + 1 string cheese',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'1 cup cottage cheese + berries'},
+    Thursday:{B:'3 eggs + 2 egg whites scrambled\n1 cup oatmeal w/ berries\nBlack coffee or green tea',MS:'Whey protein shake + 1/2 banana',L:'Turkey & avocado wrap (whole wheat)\nBlack bean soup, mixed vegetables',AS:'Hummus (1/3 cup) + carrots & peppers',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'1 cup cottage cheese + berries'},
+    Friday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Pear + 2 tbsp natural peanut butter',L:'6 oz grilled tilapia\n1.5 cups quinoa\nArugula salad + lemon, roasted zucchini',AS:'Celery + 2 tbsp almond butter',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'3/4 cup Greek yogurt + blueberries'},
+    Saturday:{B:'3-egg veggie omelette (spinach, peppers)\n1 cup oatmeal w/ blueberries\nBlack coffee',MS:'Whey protein shake + 1/2 banana',L:'6 oz tuna over greens\n1 cup quinoa\nSteamed green beans',AS:'Celery + 2 tbsp almond butter',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'1 cup cottage cheese + berries'},
+    Sunday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'Whey protein shake + 1/2 banana',L:'Chicken veggie stir-fry over brown rice\nSide cucumber salad',AS:'1 oz mixed nuts + 1 string cheese',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'1 oz walnuts + small apple'}
+  },
+  3:{
+    Monday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Pear + 2 tbsp natural peanut butter',L:'6 oz tuna over greens\n1 cup quinoa\nSteamed green beans',AS:'Hard-boiled egg + baby carrots',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'3/4 cup Greek yogurt + blueberries'},
+    Tuesday:{B:'3 eggs + 2 egg whites scrambled\n1 cup oatmeal w/ berries\nBlack coffee or green tea',MS:'Whey protein shake + 1/2 banana',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'Celery + 2 tbsp almond butter',D:'7 oz grilled cod or tilapia\n1.5 cups roasted cauliflower & carrots\nMixed salad',E:'3/4 cup Greek yogurt + blueberries'},
+    Wednesday:{B:'3 eggs + 2 egg whites scrambled\n1 cup oatmeal w/ berries\nBlack coffee or green tea',MS:'Whey protein shake + 1/2 banana',L:'Chicken veggie stir-fry over brown rice\nSide cucumber salad',AS:'Celery + 2 tbsp almond butter',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'1 oz walnuts + small apple'},
+    Thursday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'1 oz mixed nuts + 1 string cheese',L:'6 oz baked salmon\n1.5 cups quinoa\nSpinach salad, steamed asparagus',AS:'Celery + 2 tbsp almond butter',D:'7 oz baked salmon\nRoasted broccoli, peppers & onion\nSide salad',E:'Casein protein shake'},
+    Friday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'3/4 cup Greek yogurt + walnuts',L:'Turkey & avocado wrap (whole wheat)\nBlack bean soup, mixed vegetables',AS:'Hard-boiled egg + baby carrots',D:'7 oz grilled cod or tilapia\n1.5 cups roasted cauliflower & carrots\nMixed salad',E:'Skip — not needed tonight'},
+    Saturday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Pear + 2 tbsp natural peanut butter',L:'6 oz baked salmon\n1.5 cups quinoa\nSpinach salad, steamed asparagus',AS:'1 oz mixed nuts + 1 string cheese',D:'6 oz sirloin (1x/week)\n1 cup sweet potato\nSteamed green beans, side salad',E:'1 oz walnuts + small apple'},
+    Sunday:{B:'3 eggs + 2 egg whites scrambled\n1 cup oatmeal w/ berries\nBlack coffee or green tea',MS:'Apple + 2 tbsp almond butter',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'1 oz mixed nuts + 1 string cheese',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'Casein protein shake'}
+  },
+  4:{
+    Monday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'3/4 cup Greek yogurt + walnuts',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'2 rice cakes + 2 tbsp natural PB',D:'7 oz grilled cod or tilapia\n1.5 cups roasted cauliflower & carrots\nMixed salad',E:'Skip — not needed tonight'},
+    Tuesday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'3/4 cup Greek yogurt + walnuts',L:'Turkey & avocado wrap (whole wheat)\nBlack bean soup, mixed vegetables',AS:'Hard-boiled egg + baby carrots',D:'7 oz grilled chicken thigh\n1 cup roasted sweet potato\nSide salad, Brussels sprouts',E:'1 cup cottage cheese + berries'},
+    Wednesday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'Pear + 2 tbsp natural peanut butter',L:'6 oz tuna over greens\n1 cup quinoa\nSteamed green beans',AS:'Celery + 2 tbsp almond butter',D:'7 oz grilled chicken thigh\n1 cup roasted sweet potato\nSide salad, Brussels sprouts',E:'3/4 cup Greek yogurt + blueberries'},
+    Thursday:{B:'Overnight oats + chia seeds & berries\n2 hard-boiled eggs\nGreen tea',MS:'Whey protein shake + 1/2 banana',L:'6 oz grilled tilapia\n1.5 cups quinoa\nArugula salad + lemon, roasted zucchini',AS:'Hummus (1/3 cup) + carrots & peppers',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'3/4 cup Greek yogurt + blueberries'},
+    Friday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'Whey protein shake + 1/2 banana',L:'Chicken veggie stir-fry over brown rice\nSide cucumber salad',AS:'Hummus (1/3 cup) + carrots & peppers',D:'7 oz shrimp stir-fry + bok choy & peppers\n1.5 cups brown rice',E:'3/4 cup Greek yogurt + blueberries'},
+    Saturday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'3/4 cup Greek yogurt + walnuts',L:'6 oz baked salmon\n1.5 cups quinoa\nSpinach salad, steamed asparagus',AS:'1 oz mixed nuts + 1 string cheese',D:'6 oz lean ground turkey bowl\nBrown rice + black beans\nSalsa, avocado, greens',E:'Casein protein shake'},
+    Sunday:{B:'Egg white scramble + kale & tomatoes\n1 slice whole grain toast\nBlack coffee',MS:'3/4 cup Greek yogurt + walnuts',L:'6 oz grilled chicken\n1.5 cups brown rice\nMixed salad w/ olive oil, steamed broccoli',AS:'Hard-boiled egg + baby carrots',D:'6 oz lean ground turkey bowl\nBrown rice + black beans\nSalsa, avocado, greens',E:'1 oz walnuts + small apple'}
+  }
+};
+
+const GR={
+  1:{'Produce':[['Apples','4'],['Bananas','3'],['Mixed berries','4 cups'],['Blueberries','2 servings'],['Baby carrots','1 lb'],['Celery','1 bunch'],['Baby spinach','5 oz'],['Kale','1 bunch'],['Arugula','1 bag'],['Mixed salad greens','3 bags'],['Broccoli','3 heads'],['Brussels sprouts','1–2 lb'],['Green beans','1 lb'],['Zucchini','1'],['Bell peppers','5 mixed'],['Yellow onion','4'],['Tomatoes','1'],['Avocados','2'],['Sweet potatoes','~1 lb'],['Lemons','1']],'Meat, Fish & Eggs':[['Eggs (large)','2 dozen'],['Chicken breast','~1.88 lbs'],['Chicken thighs','~0.88 lbs'],['Lean ground turkey','~1 lb'],['Turkey sausage links','1 pack'],['Deli turkey (sliced)','~0.5 lb'],['Salmon fillets','~1.75 lbs'],['Tilapia or cod','~0.44 lbs'],['Canned tuna in water','2 cans']],'Dairy':[['Greek yogurt (low-fat)','~48 oz'],['Low-fat cottage cheese','~1 cup'],['String cheese','1 stick']],'Grains & Bread':[['Rolled oats','4 cups'],['Low-sugar granola','1 bag'],['Brown rice','~3.0 lbs dry'],['Quinoa','~1.5 lbs dry'],['Whole wheat tortillas','1'],['Whole grain bread','1 loaf'],['Rice cakes','2']],'Pantry':[['Natural almond butter','~1 jar'],['Natural peanut butter','1 serving'],['Mixed nuts (unsalted)','1 oz'],['Walnuts','1 oz'],['Hummus','~3 oz'],['Canned black beans','1 can'],['Black bean soup','1 can'],['Low-sodium salsa','1 jar'],['Chia seeds','2 tbsp'],['Extra virgin olive oil','check supply']],'Supplements':[['Whey protein isolate','1 serving'],['Casein protein powder','3 servings'],['Omega-3 fish oil','check supply'],['Vitamin D3 / Magnesium','check supply']]},
+  2:{'Produce':[['Apples','3'],['Pears','2'],['Bananas','3'],['Mixed berries','5 cups'],['Blueberries','4 servings'],['Celery','1 bunch'],['Baby spinach','5 oz'],['Kale','1 bunch'],['Arugula','1 bag'],['Mixed salad greens','1 bag'],['Broccoli','1 head'],['Green beans','1 lb'],['Zucchini','2'],['Bok choy','1 head'],['Cucumbers','2'],['Bell peppers','5 mixed'],['Yellow onion','3'],['Tomatoes','3'],['Avocados','2'],['Lemons','2']],'Meat, Fish & Eggs':[['Eggs (large)','2 dozen'],['Chicken breast','~0.75 lbs'],['Deli turkey','~0.5 lb'],['Salmon fillets','~1.31 lbs'],['Tilapia or cod','~0.88 lbs'],['Canned tuna','1 can'],['Shrimp (raw, peeled)','~1.31 lbs'],['Sirloin steak','6 oz']],'Dairy':[['Greek yogurt (low-fat)','~36 oz'],['Low-fat cottage cheese','~3 cups'],['String cheese','2 sticks']],'Grains & Bread':[['Rolled oats','4 cups'],['Brown rice','~3.8 lbs dry'],['Quinoa','~1.5 lbs dry'],['Whole wheat tortillas','2'],['Whole grain bread','1 loaf']],'Pantry':[['Natural almond butter','3 servings'],['Natural peanut butter','2 servings'],['Mixed nuts (unsalted)','2 oz'],['Walnuts','3 oz'],['Hummus','~9 oz'],['Black bean soup','2 cans'],['Chia seeds','1 tbsp']],'Supplements':[['Whey protein isolate','3 servings'],['Omega-3 fish oil','check supply'],['Vitamin D3 / Magnesium','check supply']]},
+  3:{'Produce':[['Apples','3'],['Pears','2'],['Bananas','2'],['Mixed berries','6 cups'],['Blueberries','2 servings'],['Baby carrots','1 lb'],['Celery','1 bunch'],['Baby spinach','5 oz'],['Kale','1 bunch'],['Mixed salad greens','3 bags'],['Broccoli','2 heads'],['Asparagus','1 bunch'],['Green beans','1 lb'],['Bok choy','1 head'],['Cauliflower','1 head'],['Cucumbers','1'],['Bell peppers','4 mixed'],['Yellow onion','3'],['Tomatoes','1'],['Avocados','1']],'Meat, Fish & Eggs':[['Eggs (large)','3 dozen'],['Chicken breast','~1.12 lbs'],['Deli turkey','~0.5 lb'],['Salmon fillets','~2.19 lbs'],['Tilapia or cod','~1.75 lbs'],['Canned tuna','1 can'],['Shrimp (raw, peeled)','~0.44 lbs'],['Sirloin steak','6 oz']],'Dairy':[['Greek yogurt (low-fat)','~36 oz'],['String cheese','3 sticks']],'Grains & Bread':[['Rolled oats','6 cups'],['Brown rice','~3.0 lbs dry'],['Quinoa','~1.5 lbs dry'],['Whole wheat tortillas','1'],['Whole grain bread','1 loaf']],'Pantry':[['Natural almond butter','4 servings'],['Natural peanut butter','2 servings'],['Mixed nuts (unsalted)','3 oz'],['Walnuts','3 oz'],['Black bean soup','1 can'],['Chia seeds','3 tbsp'],['Extra virgin olive oil','check supply']],'Supplements':[['Whey protein isolate','2 servings'],['Casein protein powder','2 servings'],['Omega-3 fish oil','check supply'],['Vitamin D3 / Magnesium','check supply']]},
+  4:{'Produce':[['Apples','1'],['Pears','1'],['Bananas','2'],['Mixed berries','4 cups'],['Blueberries','3 servings'],['Baby carrots','1 lb'],['Celery','1 bunch'],['Baby spinach','5 oz'],['Kale','1 bunch'],['Arugula','1 bag'],['Mixed salad greens','3 bags'],['Broccoli','1 head'],['Asparagus','1 bunch'],['Brussels sprouts','1–2 lb'],['Green beans','1 lb'],['Zucchini','1'],['Bok choy','1 head'],['Cauliflower','1 head'],['Cucumbers','1'],['Bell peppers','4 mixed'],['Tomatoes','4'],['Avocados','3'],['Sweet potatoes','~1 lb'],['Lemons','1']],'Meat, Fish & Eggs':[['Eggs (large)','2 dozen'],['Chicken breast','~1.88 lbs'],['Chicken thighs','~0.88 lbs'],['Lean ground turkey','~2 lbs'],['Deli turkey','~0.5 lb'],['Salmon fillets','~0.44 lbs'],['Tilapia or cod','~1.31 lbs'],['Canned tuna','1 can'],['Shrimp (raw, peeled)','~0.88 lbs']],'Dairy':[['Greek yogurt (low-fat)','~84 oz'],['Low-fat cottage cheese','~1 cup'],['String cheese','1 stick']],'Grains & Bread':[['Rolled oats','3 cups'],['Brown rice','~5.2 lbs dry'],['Quinoa','~1.5 lbs dry'],['Whole wheat tortillas','1'],['Whole grain bread','1 loaf'],['Rice cakes','2']],'Pantry':[['Natural almond butter','1 serving'],['Natural peanut butter','2 servings'],['Mixed nuts (unsalted)','1 oz'],['Walnuts','5 oz'],['Hummus','~6 oz'],['Canned black beans','2 cans'],['Black bean soup','1 can'],['Low-sodium salsa','1 jar'],['Chia seeds','3 tbsp'],['Extra virgin olive oil','check supply']],'Supplements':[['Whey protein isolate','2 servings'],['Casein protein powder','1 serving'],['Omega-3 fish oil','check supply'],['Vitamin D3 / Magnesium','check supply']]}
+};
+
+let ST={logs:[],settings:{},vPhase:1,mWeek:1,mDay:'Monday',gWeek:1,gChecked:{}};
+const tid=()=>new Date().toISOString().split('T')[0];
+const si=s=>s.replace(/[^a-zA-Z0-9]/g,'_');
+const ss=(s,m)=>{document.getElementById('sync-dot').className='sync-dot '+s;document.getElementById('sync-status').textContent=m};
+
+async function api(t,m,b,q){
+  let u=`${SB}/rest/v1/${t}`;if(q)u+='?'+q;
+  const o={method:m||'GET',headers:{...SH,Prefer:m==='POST'?'return=representation':''}};
+  if(b)o.body=JSON.stringify(b);
+  const r=await fetch(u,o);if(!r.ok)throw new Error(await r.text());
+  const tx=await r.text();return tx?JSON.parse(tx):null;
+}
+async function gset(k){const r=await api('app_settings','GET',null,`key=eq.${k}`);return r&&r[0]?r[0].value:null}
+async function sset(k,v){await fetch(`${SB}/rest/v1/app_settings`,{method:'POST',headers:{...SH,Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:k,value:String(v)})})}
+
+async function loadAll(){
+  ss('loading','Connecting...');
+  try{
+    const[logs,sd,po,gc]=await Promise.all([api('workout_logs','GET',null,'order=date.desc'),gset('startDate'),gset('phaseOverride'),gset('groceryChecked')]);
+    ST.logs=logs||[];ST.settings={startDate:sd,phaseOverride:po};
+    if(gc){try{ST.gChecked=JSON.parse(gc)}catch(e){ST.gChecked={}}}
+    ST.vPhase=getPhase();ss('ok','Synced');render();
+  }catch(e){ss('err','Error');console.error(e);render()}
+}
+
+function getPhase(){
+  const ov=ST.settings.phaseOverride;if(ov&&ov!=='')return parseInt(ov);
+  const sd=ST.settings.startDate;if(!sd)return 1;
+  const mo=(new Date()-new Date(sd))/(1000*60*60*24*30.44);
+  return mo<2?1:mo<4?2:3;
+}
+
+async function saveStartDate(){const d=document.getElementById('start-date-input').value;if(!d)return;ST.settings.startDate=d;ss('loading','Saving...');try{await sset('startDate',d);ss('ok','Saved');render()}catch(e){ss('err','Save failed')}}
+async function savePhaseOverride(){const v=document.getElementById('phase-override').value;ST.settings.phaseOverride=v;ss('loading','Saving...');try{await sset('phaseOverride',v);ss('ok','Saved');render()}catch(e){ss('err','Save failed')}}
+async function resetAll(){ss('loading','Resetting...');try{await fetch(`${SB}/rest/v1/workout_logs?id=neq.00000000-0000-0000-0000-000000000000`,{method:'DELETE',headers:SH});ST.logs=[];ss('ok','Reset');render()}catch(e){ss('err','Reset failed')}}
+
+async function logSession(phase,dayName){
+  const day=PLAN[phase].days.find(d=>d.name===dayName);if(!day)return;
+  const noteEl=document.getElementById('notes-'+si(dayName));
+  const notes=noteEl?noteEl.value.trim():'';
+  const entries=[];
+  for(const ex of day.exercises){
+    const eid=si(dayName+ex.n);
+    const sets=parseInt(document.getElementById('s-'+eid)?.value)||null;
+    const reps=parseInt(document.getElementById('r-'+eid)?.value)||null;
+    const weight=parseFloat(document.getElementById('w-'+eid)?.value)||null;
+    if(sets||reps||weight)entries.push({date:tid(),phase,day_name:dayName,exercise:ex.n,sets_completed:sets,reps_completed:reps,weight_used:weight,notes});
+  }
+  if(!entries.length){alert('Enter at least one set, rep, or weight to log.');return}
+  ss('loading','Saving...');
+  try{for(const e of entries){const r=await api('workout_logs','POST',e);if(r&&r[0])ST.logs.unshift(r[0])}
+  if(noteEl)noteEl.value='';ss('ok','Logged! Keep going, Jack 💪');render()}
+  catch(e){ss('err','Save failed');console.error(e)}
+}
+
+async function delLog(id){if(!confirm('Delete?'))return;ss('loading','Deleting...');try{await api('workout_logs','DELETE',null,`id=eq.${id}`);ST.logs=ST.logs.filter(l=>l.id!==id);ss('ok','Deleted');render()}catch(e){ss('err','Delete failed')}}
+
+async function toggleGrocery(w,c,i){
+  const k=`${w}-${c}-${i}`;
+  if(ST.gChecked[k])delete ST.gChecked[k];else ST.gChecked[k]=true;
+  try{await sset('groceryChecked',JSON.stringify(ST.gChecked))}catch(e){}
+  renderGrocery();
+}
+async function clearGrocery(){
+  const w=ST.gWeek;
+  Object.keys(ST.gChecked).forEach(k=>{if(k.startsWith(w+'-'))delete ST.gChecked[k]});
+  try{await sset('groceryChecked',JSON.stringify(ST.gChecked))}catch(e){}
+  renderGrocery();
+}
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');btn.classList.add('active');
+}
+function viewPhase(n){ST.vPhase=n;[1,2,3].forEach(i=>{document.getElementById('pb'+i).className='ph-btn'+(i===n?' ap'+i:'')});renderPlan()}
+function viewMealWeek(w){ST.mWeek=w;ST.mDay='Monday';[1,2,3,4].forEach(i=>{document.getElementById('mw'+i).className='wk-btn'+(i===w?' active':'')});renderMeals()}
+function viewMealDay(d){ST.mDay=d;renderMeals()}
+function viewGroceryWeek(w){ST.gWeek=w;[1,2,3,4].forEach(i=>{document.getElementById('gw'+i).className='wk-btn'+(i===w?' active':'')});renderGrocery()}
+
+function render(){renderHero();renderToday();renderPlan();renderMeals();renderGrocery();renderHistory();renderSettings()}
+
+function renderHero(){
+  const diff=Math.ceil((WEDDING-new Date())/86400000);
+  document.getElementById('cd-days').textContent=diff>0?diff:'🎉';
+  document.getElementById('hscr').textContent='"'+hv.t+'"';
+  document.getElementById('hscr-ref').textContent='— '+hv.r;
+}
+
+function renderToday(){
+  const phase=getPhase();
+  const ws=new Date();ws.setDate(ws.getDate()-ws.getDay());const wStr=ws.toISOString().split('T')[0];
+  document.getElementById('t-ph').textContent=phase;
+  document.getElementById('t-tot').textContent=new Set(ST.logs.map(l=>l.date)).size;
+  document.getElementById('t-wk').textContent=new Set(ST.logs.filter(l=>l.date>=wStr).map(l=>l.date)).size;
+  document.getElementById('today-scr').innerHTML=`<div class="scr-text">"${dv.t}"</div><div class="scr-ref">${dv.r}</div>`;
+  const dow=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+  const pp=PLAN[phase];const td=pp.days.find(d=>d.name.startsWith(dow));
+  const el=document.getElementById('today-wo');
+  if(td){
+    el.innerHTML=`<div style="margin-bottom:.5rem"><span class="pbadge p${phase}">${pp.label} · ${pp.schedule}</span></div>`+buildDayCard(phase,td,true);
+  }else{
+    el.innerHTML=`<div class="card"><div class="scr-text" style="font-size:13px;color:var(--text2)">"Come to me, all who are weary and burdened, and I will give you rest." — Matthew 11:28</div><div style="margin-top:.75rem;font-size:13px;color:var(--text3)">Rest day (${dow}). Light stretching or a walk is a great choice.</div></div>`;
+  }
+}
+
+function buildDayCard(phase,day,isToday){
+  const id=si(day.name+phase);
+  const past=ST.logs.filter(l=>l.day_name===day.name);
+  const grp={};past.forEach(e=>{if(!grp[e.date])grp[e.date]=[];grp[e.date].push(e)});
+  const pDates=Object.keys(grp).slice(0,3);
+  const exHtml=day.exercises.map(ex=>{
+    const eid=si(day.name+ex.n);
+    return`<div class="exi"><div class="exn">${ex.n}</div>${ex.d?`<div class="exd">${ex.d}</div>`:''}<div class="exin"><div class="fg"><label class="fl">Sets done</label><input type="number" id="s-${eid}" min="0" max="20" placeholder="—"></div><div class="fg"><label class="fl">Reps done</label><input type="number" id="r-${eid}" min="0" max="200" placeholder="—"></div><div class="fg"><label class="fl">Weight (lbs)</label><input type="number" id="w-${eid}" min="0" step="2.5" placeholder="—"></div></div></div>`;
+  }).join('');
+  const pastHtml=pDates.length?`<div class="past-s"><div class="past-l">Past sessions</div>${pDates.map(date=>`<div style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin:.4rem 0 .2rem">${date}</div>${grp[date].map(e=>`<div class="pe"><div><div style="font-weight:500;font-size:13px">${e.exercise}</div><div class="pst">${[e.sets_completed?e.sets_completed+'s':'',e.reps_completed?'× '+e.reps_completed+'r':'',e.weight_used?'@ '+e.weight_used+' lbs':''].filter(Boolean).join(' ')}</div>${e.notes?`<div style="font-size:11px;color:var(--text3);margin-top:1px">${e.notes}</div>`:''}</div><span class="del-btn" onclick="delLog('${e.id}')">✕</span></div>`).join('')}`).join('')}</div>`:'';
+  const dn=day.name;
+  return`<div class="day-card ${isToday?'thl':''}"><div class="dh" onclick="toggleDay('${id}')"><span>${isToday?'<span class="tpill">TODAY</span>':''}${dn}</span><span id="da-${id}" style="color:var(--text3);font-size:11px">${isToday?'▲':'▼'}</span></div><div class="db ${isToday?'open':''}" id="db-${id}">${exHtml}<div class="fg" style="margin-top:.875rem"><label class="fl">Session notes / how it felt</label><textarea id="notes-${si(dn)}" placeholder="e.g. Felt strong, shoulder tight..."></textarea></div><div style="margin-top:.75rem"><button class="btn btn-p btn-sm" onclick="logSession(${phase},'${dn}')">Log this session</button></div>${pastHtml}</div></div>`;
+}
+
+function toggleDay(id){const b=document.getElementById('db-'+id);const a=document.getElementById('da-'+id);if(!b)return;const o=b.classList.toggle('open');a.textContent=o?'▲':'▼'}
+
+function renderPlan(){
+  const phase=ST.vPhase||getPhase();
+  [1,2,3].forEach(i=>{const b=document.getElementById('pb'+i);if(b)b.className='ph-btn'+(i===phase?' ap'+i:'')});
+  const p=PLAN[phase];const dow=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+  document.getElementById('plan-content').innerHTML=`<div style="margin-bottom:.625rem"><span class="pbadge p${phase}">${p.label} · ${p.months} · ${p.schedule}</span></div>`+p.days.map(d=>buildDayCard(phase,d,d.name.startsWith(dow))).join('');
+}
+
+function renderMeals(){
+  const w=ST.mWeek;const day=ST.mDay;
+  document.getElementById('meal-day-tabs').innerHTML=DAYS.map(d=>`<button class="day-btn${d===day?' active':''}" onclick="viewMealDay('${d}')">${d.slice(0,3)}</button>`).join('');
+  const md=MEALS[w]?.[day];
+  if(!md){document.getElementById('meal-content').innerHTML='<div class="empty">No meal data</div>';return}
+  const ph=w<=2?'Phase 1: Form & Baseline':'Phase 2: Progressive Build';
+  document.getElementById('meal-content').innerHTML=`<div class="card"><div class="card-title">Week ${w} · ${ph} · ${day}</div>${Object.entries(md).map(([k,v])=>{const[lbl,cal]=ML[k]||[k,''];return`<div class="meal-type">${lbl} <span class="meal-cal">${cal}</span></div><div class="meal-content">${v}</div>`}).join('')}</div>`;
+}
+
+function renderGrocery(){
+  const w=ST.gWeek;const data=GR[w];if(!data)return;
+  let total=0,checked=0;
+  const cats=Object.entries(data);cats.forEach(([c,items])=>items.forEach((_,i)=>{total++;if(ST.gChecked[`${w}-${c}-${i}`])checked++}));
+  document.getElementById('gc-bar').style.width=Math.round(checked/total*100)+'%';
+  document.getElementById('gc-count').textContent=`${checked} of ${total} items checked`;
+  let html='';cats.forEach(([c,items])=>{html+=`<div><div class="gc-cat">${c}</div>${items.map((item,i)=>{const k=`${w}-${c}-${i}`;const ckd=ST.gChecked[k]?'ckd':'';return`<div class="gc-item ${ckd}" onclick="toggleGrocery(${w},'${c}',${i})"><div class="gc-box"><div class="gc-check-mark"></div></div><span>${item[0]}</span><span class="gc-qty">${item[1]}</span></div>`}).join('')}</div>`});
+  document.getElementById('gc-content').innerHTML=html;
+}
+
+function renderHistory(){
+  const el=document.getElementById('history-list');
+  if(!ST.logs.length){el.innerHTML='<div class="empty">"The journey of a thousand miles begins with one step."<br><span style="font-size:12px;margin-top:4px;display:block">Log your first session to get started, Jack.</span></div>';return}
+  const grp={};ST.logs.forEach(l=>{if(!grp[l.date])grp[l.date]=[];grp[l.date].push(l)});
+  const pc={1:'p1',2:'p2',3:'p3'};
+  el.innerHTML=Object.entries(grp).slice(0,30).map(([date,exs])=>`<div class="hg"><div class="hd">${date}<span class="pbadge ${pc[exs[0].phase]||'p1'}" style="margin:0">Phase ${exs[0].phase}</span><span style="font-size:11px;color:var(--text3)">${exs[0].day_name}</span></div>${exs.map(e=>`<div class="pe"><div><div style="font-weight:500;font-size:13px">${e.exercise}</div><div class="pst">${[e.sets_completed?e.sets_completed+' sets':'',e.reps_completed?'× '+e.reps_completed+' reps':'',e.weight_used?'@ '+e.weight_used+' lbs':''].filter(Boolean).join(' ')}</div>${e.notes?`<div style="font-size:12px;color:var(--text3)">${e.notes}</div>`:''}</div><span class="del-btn" onclick="delLog('${e.id}')">✕</span></div>`).join('')}</div>`).join('');
+}
+
+function renderSettings(){
+  if(ST.settings.startDate)document.getElementById('start-date-input').value=ST.settings.startDate;
+  if(ST.settings.phaseOverride)document.getElementById('phase-override').value=ST.settings.phaseOverride;
+}
+
+loadAll();
+</script>
+</body>
+</html>
